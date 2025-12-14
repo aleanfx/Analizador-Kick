@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>¿Por qué no crezco en Kick? - Analiza mi cuenta de Kick y recibe diagnóstico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <meta name="title" content="Analizar mi cuenta de Kick - Estadísticas, Consejos y Crecimiento" />
+  <meta name="description" content="¿Por qué no crezco en Kick? Analiza tu cuenta gratis: diagnóstico inmediato, causas comunes (engagement bajo, horarios, títulos) y qué hacer para que mi canal crezca." />
+  <meta name="keywords" content="analizar mi cuenta de Kick, cómo crecer en Kick, por qué no crezco en Kick, revisar mi perfil de kick, ver analiticas de mi canal Kick, consejos para crecer en Kick" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Analizar mi cuenta de Kick - Estadísticas, Consejos y Crecimiento" />
+  <meta property="og:description" content="Herramienta rápida para analizar tu cuenta de Kick: estadísticas, diagnóstico y qué hacer para que mi canal crezca." />
+  <meta property="og:type" content="website" />
+
+  <!-- Import map for ESM libraries -->
+  <script type="importmap">
+    {
+      "imports": {
+        "nanoid": "https://esm.sh/nanoid@5.0.7"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Por qué no crezco en Kick?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las causas comunes son: engagement bajo (pocos seguidores ven tus directos), falta de horario/constancia, títulos y categorías poco específicos, o demasiadas horas sin estructura. Nuestra herramienta analiza seguidores, media de viewers, horas emitidas y categorías para identificar estas áreas y ofrecer consejos accionables."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué puedo hacer ahora para crecer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mejorar el engagement con horarios fijos, títulos específicos, rituales de canal y mini eventos; centrar la mayoría de directos en una categoría principal; y optimizar los primeros 60 segundos del directo para retener espectadores."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Inline premium SVG icons (hidden sprite) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" focusable="false">
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 17.3l6.18 3.73-1.64-7.03L21.5 9.5l-7.19-.62L12 2 9.69 8.88 2.5 9.5l4.96 4.5L5.82 21z"/>
+    </symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M1 21h22L12 2 1 21zm13-3h-4v-2h4v2zm0-4h-4v-4h4v4z"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zM10 14a4 4 0 110-8 4 4 0 010 8z"/>
+    </symbol>
+    <symbol id="icon-crown" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M5 16l-2-6 4 3 5-8 5 8 4-3-2 6H5z"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="IMG_0809.webp" alt="" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-kick">Kick</span>
+          <span class="brand-analyzer">Analyzer</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page-header" aria-hidden="true" style="margin-bottom:6px;">
+        <h1>Analizar cuenta de <strong>Kick</strong></h1>
+        <h2 class="sub-h1" style="margin:6px 0 10px;">
+          🗣 ¿Por qué no crezco en <strong>Kick</strong>? - Analizar mi cuenta de <strong>Kick</strong> gratis: estadísticas, diagnóstico y qué hacer para que mi canal crezca.
+        </h2>
+      </section>
+
+      <section class="input-card" aria-label="Formulario para analizar cuentas de Kick">
+        <label for="handle-input" class="input-label">
+          Analizar mi cuenta
+        </label>
+        <div class="input-row">
+          <span class="input-prefix" aria-hidden="true">@ / URL</span>
+          <input
+            id="handle-input"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            placeholder="@usuario o kick.com/usuario"
+            aria-label="Analizar mi cuenta"
+          />
+          <button id="analyze-btn" class="primary-btn" type="button">
+            Analizar
+          </button>
+        </div>
+
+        <!-- intent-toggle removed as requested -->
+
+        <p id="input-helper" class="input-helper">
+          Introduce tu usuario o enlace para analizar tu cuenta de Kick y obtener diagnóstico + como crecer.
+        </p>
+      </section>
+
+      <section
+        id="results"
+        class="results-card"
+        aria-live="polite"
+        aria-label="Resultados del análisis"
+      >
+        <div id="results-empty" class="results-empty" aria-hidden="false">
+          <div class="empty-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 6px;">
+            <!-- Modern upward arrow indicator (animated) -->
+            <svg class="location-arrow" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" role="img">
+              <circle cx="12" cy="12" r="11" fill="none" stroke="rgba(70,200,0,0.12)" stroke-width="2"/>
+              <path class="arrow-shaft" d="M12 17 V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path class="arrow-head" d="M7.8 10.8 L12 6.6 L16.2 10.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <p style="margin:0;font-size:0.95rem;color:var(--text-soft);text-align:center;max-width:320px;">
+              Introduce tu usuario o la URL de Kick y pulsa <strong>Analizar</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div id="results-content" class="results-content" hidden>
+          <header class="results-header">
+            <div class="channel-main">
+              <div
+                class="channel-avatar"
+                aria-hidden="true"
+              ></div>
+              <div class="channel-meta">
+                <h2 id="channel-name" class="channel-name"></h2>
+                <p id="channel-username" class="channel-username"></p>
+              </div>
+            </div>
+            <p id="channel-intent-tag" class="channel-intent-tag"></p>
+          </header>
+
+          <section class="stats-section" aria-label="Estadísticas básicas del canal">
+            <h3 class="section-title">ESTADÍSTICAS RÁPIDAS</h3>
+            <div class="stats-grid">
+              <article class="stat-card">
+                <p class="stat-label">Seguidores</p>
+                <p id="stat-followers" class="stat-value"></p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Media de viewers</p>
+                <p id="stat-avg-views" class="stat-value"></p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Horas transmitidas (30d)</p>
+                <p id="stat-hours" class="stat-value"></p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Dinero ganado (30d)</p>
+                <p id="stat-earnings" class="stat-value"></p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Categorías top</p>
+                <p id="stat-categories" class="stat-value stat-value-small"></p>
+              </article>
+            </div>
+          </section>
+
+          <section class="streams-section" aria-label="Últimos directos">
+            <h3 class="section-title">Últimos directos</h3>
+            <ul id="last-streams" class="streams-list"></ul>
+          </section>
+
+          <section class="diagnostics-section" aria-label="Eres un crack en:">
+            <h3 class="section-title">Eres un crack en:</h3>
+            <p id="diagnostic-title" class="diagnostic-title"></p>
+            <ul id="diagnostic-list" class="diagnostic-list"></ul>
+          </section>
+
+          <section class="tips-section" aria-label="Como crecer tu canal?">
+            <h3 class="section-title">¿Como crecer tu canal?</h3>
+            <ul id="tips-list" class="tips-list"></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer hidden-until-done">
+      <button
+        id="cta-btn"
+        class="cta-btn"
+        type="button"
+        aria-label="Optimizar crecimiento del canal - Analizar mi cuenta"
+      >
+        Optimizar crecimiento del canal
+      </button>
+      <p class="footer-note">
+        Análisis basado en patrones reales de crecimiento en <strong>Kick</strong>.
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
